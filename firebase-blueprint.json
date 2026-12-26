@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated ZapFlow user profile and media limit settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "statusBio": { "type": "string" },
+        "avatarEmoji": { "type": "string" },
+        "maxFileLimitMb": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client must submit FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client must submit FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "statusBio", "avatarEmoji", "maxFileLimitMb", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Personal chat, group, supergroup (1000+ members), or channel thread owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "chatType": { "type": "string", "enum": ["DIRECT", "GROUP", "SUPERGROUP", "CHANNEL", "SAVED"] },
+        "avatarEmoji": { "type": "string" },
+        "avatarColorHex": { "type": "string" },
+        "description": { "type": "string" },
+        "memberCount": { "type": "integer" },
+        "maxMembers": { "type": "integer" },
+        "slowModeSeconds": { "type": "integer" },
+        "ephemeralSeconds": { "type": "integer" },
+        "pinned": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "locked": { "type": "boolean" },
+        "unreadCount": { "type": "integer" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageType": { "type": "string" },
+        "topics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "chatType", "avatarEmoji", "avatarColorHex", "description", "memberCount", "maxMembers", "slowModeSeconds", "ephemeralSeconds", "pinned", "archived", "locked", "unreadCount", "lastMessagePreview", "lastMessageType", "topics", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Rich message supporting text, emojis, stickers, audio stickers, voice notes, 1.5GB+ files, polls, and events.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "topic": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "EMOJI", "STICKER", "AUDIO_STICKER", "VOICE_NOTE", "FILE", "IMAGE", "POLL", "EVENT", "CALL_LOG"] },
+        "text": { "type": "string" },
+        "replyToId": { "type": "string" },
+        "replyPreview": { "type": "string" },
+        "stickerId": { "type": "string" },
+        "audioPresetId": { "type": "string" },
+        "audioBase64": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "fileName": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "fileMimeType": { "type": "string" },
+        "fileUri": { "type": "string" },
+        "pollQuestion": { "type": "string" },
+        "pollOptions": { "type": "array" },
+        "pollCounts": { "type": "array" },
+        "pollSelectedIndex": { "type": "integer" },
+        "pollAllowMultiple": { "type": "boolean" },
+        "eventTitle": { "type": "string" },
+        "eventLocation": { "type": "string" },
+        "eventDateTimeText": { "type": "string" },
+        "eventRsvpStatus": { "type": "string", "enum": ["NONE", "GOING", "MAYBE", "DECLINED"] },
+        "eventGoingCount": { "type": "integer" },
+        "reactions": { "type": "array" },
+        "pinned": { "type": "boolean" },
+        "viewOnce": { "type": "boolean" },
+        "scheduledForMillis": { "type": "integer" },
+        "ephemeralExpiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "chatId", "senderId", "senderName", "topic", "messageType", "text", "durationMs", "fileSizeBytes", "pollSelectedIndex", "pollAllowMultiple", "eventRsvpStatus", "eventGoingCount", "reactions", "pinned", "viewOnce", "scheduledForMillis", "ephemeralExpiresAtMillis", "createdAt", "updatedAt"]
+    },
+    "ChatMember": {
+      "title": "ChatMember",
+      "description": "Scalable subcollection member record for supergroups with 1000+ participants.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "chatId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN", "MODERATOR", "MEMBER"] },
+        "muted": { "type": "boolean" },
+        "avatarEmoji": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "chatId", "displayName", "handle", "role", "muted", "avatarEmoji", "createdAt", "updatedAt"]
+    },
+    "CallRecord": {
+      "title": "CallRecord",
+      "description": "HD voice and HD video call log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "chatId": { "type": "string" },
+        "peerName": { "type": "string" },
+        "callType": { "type": "string", "enum": ["VOICE_HD", "VIDEO_HD"] },
+        "direction": { "type": "string", "enum": ["OUTGOING", "INCOMING", "MISSED"] },
+        "status": { "type": "string", "enum": ["RINGING", "CONNECTED", "ENDED"] },
+        "qualityLabel": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "chatId", "peerName", "callType", "direction", "status", "qualityLabel", "durationSeconds", "createdAt", "updatedAt"]
+    },
+    "StatusStory": {
+      "title": "StatusStory",
+      "description": "24-hour status update created by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "caption": { "type": "string" },
+        "bgColorHex": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "viewedCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "caption", "bgColorHex", "viewedCount", "createdAt", "updatedAt"]
+    },
+    "PublicRoom": {
+      "title": "PublicRoom",
+      "description": "Discoverable real-time supergroup (1000+ members) or community channel.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "roomType": { "type": "string", "enum": ["SUPERGROUP", "CHANNEL"] },
+        "roomVisibility": { "type": "string", "enum": ["PUBLIC"] },
+        "avatarEmoji": { "type": "string" },
+        "avatarColorHex": { "type": "string" },
+        "memberCount": { "type": "integer" },
+        "maxMembers": { "type": "integer" },
+        "slowModeSeconds": { "type": "integer" },
+        "topics": { "type": "array" },
+        "lastMessagePreview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "description", "roomType", "roomVisibility", "avatarEmoji", "avatarColorHex", "memberCount", "maxMembers", "slowModeSeconds", "topics", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "PublicRoomMessage": {
+      "title": "PublicRoomMessage",
+      "description": "Message inside a public supergroup or channel.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "roomVisibility": { "type": "string", "enum": ["PUBLIC"] },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "topic": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "EMOJI", "STICKER", "AUDIO_STICKER", "VOICE_NOTE", "FILE", "IMAGE", "POLL", "EVENT", "CALL_LOG"] },
+        "text": { "type": "string" },
+        "replyToId": { "type": "string" },
+        "replyPreview": { "type": "string" },
+        "stickerId": { "type": "string" },
+        "audioPresetId": { "type": "string" },
+        "audioBase64": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "fileName": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "fileMimeType": { "type": "string" },
+        "fileUri": { "type": "string" },
+        "pollQuestion": { "type": "string" },
+        "pollOptions": { "type": "array" },
+        "pollCounts": { "type": "array" },
+        "pollSelectedIndex": { "type": "integer" },
+        "pollAllowMultiple": { "type": "boolean" },
+        "eventTitle": { "type": "string" },
+        "eventLocation": { "type": "string" },
+        "eventDateTimeText": { "type": "string" },
+        "eventRsvpStatus": { "type": "string", "enum": ["NONE", "GOING", "MAYBE", "DECLINED"] },
+        "eventGoingCount": { "type": "integer" },
+        "reactions": { "type": "array" },
+        "pinned": { "type": "boolean" },
+        "viewOnce": { "type": "boolean" },
+        "scheduledForMillis": { "type": "integer" },
+        "ephemeralExpiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "roomVisibility", "senderId", "senderName", "topic", "messageType", "text", "durationMs", "fileSizeBytes", "pollSelectedIndex", "pollAllowMultiple", "eventRsvpStatus", "eventGoingCount", "reactions", "pinned", "viewOnce", "scheduledForMillis", "ephemeralExpiresAtMillis", "createdAt", "updatedAt"]
+    },
+    "ZapAccount": {
+      "title": "ZapAccount",
+      "description": "User-created ZapFlow account identity for unlimited multi-account switching.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "virtualPhone": { "type": "string" },
+        "statusBio": { "type": "string" },
+        "avatarEmoji": { "type": "string" },
+        "avatarColorHex": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "handle", "virtualPhone", "statusBio", "avatarEmoji", "avatarColorHex", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document"
+    },
+    "/users/{userId}/zap_accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/ZapAccount" },
+      "description": "Unlimited user-created ZapFlow accounts"
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "User personal chats, groups, and supergroups"
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside user chat threads"
+    },
+    "/users/{userId}/chats/{chatId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/ChatMember" },
+      "description": "Members directory for supergroups"
+    },
+    "/users/{userId}/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallRecord" },
+      "description": "HD voice and video call records"
+    },
+    "/users/{userId}/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/StatusStory" },
+      "description": "24-hour status stories"
+    },
+    "/public_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/PublicRoom" },
+      "description": "Public discoverable supergroups (1000+ members) and channels"
+    },
+    "/public_rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/PublicRoomMessage" },
+      "description": "Messages in public supergroups and channels"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ZapFlow",
+  "description": "Mensageiro completo com figurinhas com áudio, enquetes, eventos, supergrupos para 1000+ pessoas, envio de arquivos de até 2 GB e chamadas em HD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
